@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amayra ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #421b32, #100810 65%);
+    color: #f8eaf1;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffd9e9;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffaccf;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    z-index: 5;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(500deg);
+        opacity: 0;
+    }
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 65px 20px;
+}
+
+.intro {
+    animation: appear 2s ease;
+}
+
+h1 {
+    color: #ffb5d2;
+    font-size: clamp(32px, 7vw, 48px);
+    font-weight: normal;
+    text-shadow: 0 0 20px #ff8fba66;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #e9c5d6;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.divider {
+    color: #ffaccf;
+    font-size: 25px;
+    margin: 35px 0;
+}
+
+.photos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin: 45px auto;
+}
+
+.photo-frame {
+    width: min(280px, 85vw);
+    padding: 12px;
+    background: #fff0f5;
+    border-radius: 5px;
+    box-shadow: 0 0 25px #ffaccf33;
+    animation: float 5s ease-in-out infinite;
+}
+
+.photo-frame:nth-child(2) {
+    animation-delay: 1.5s;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.photo-caption {
+    color: #6e354f;
+    padding: 12px 0 3px;
+    font-size: 17px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.message-box {
+    margin: 65px auto 35px;
+    padding: 30px 25px;
+    border: 1px solid #ffaccf44;
+    border-radius: 18px;
+    background: #ffffff08;
+    box-shadow: 0 0 35px #ffaccf13;
+    backdrop-filter: blur(5px);
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.95;
+    color: #f0dce6;
+}
+
+.message p {
+    margin: 0 0 24px;
+    animation: appear 1.5s ease both;
+}
+
+.message p:nth-child(2) { animation-delay: .3s; }
+.message p:nth-child(3) { animation-delay: .6s; }
+.message p:nth-child(4) { animation-delay: .9s; }
+.message p:nth-child(5) { animation-delay: 1.2s; }
+.message p:nth-child(6) { animation-delay: 1.5s; }
+.message p:nth-child(7) { animation-delay: 1.8s; }
+.message p:nth-child(8) { animation-delay: 2.1s; }
+
+.closing {
+    color: #ffaccf;
+    font-size: 20px;
+    margin-top: 35px !important;
+}
+
+.final-line {
+    color: #ffb5d2;
+    font-size: 18px;
+}
+
+button {
+    margin-top: 35px;
+    padding: 16px 30px;
+    border: 1px solid #ffaccf;
+    border-radius: 40px;
+    background: transparent;
+    color: #ffaccf;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .4s;
+    box-shadow: 0 0 18px #ffaccf33;
+}
+
+button:hover {
+    background: #ffaccf;
+    color: #170b13;
+    box-shadow: 0 0 30px #ffaccf99;
+    transform: scale(1.05);
+}
+
+.footer {
+    color: #c99aad;
+    margin-top: 45px;
+    font-size: 14px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 45px 15px;
+    }
+
+    .photo-frame img {
+        height: 280px;
+    }
+
+    .message-box {
+        padding: 25px 17px;
+    }
+
+    .message {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<main>
+
+    <section class="intro">
+        <h1>Hey, Amayra ♡</h1>
+        <div class="subtitle">A LITTLE SOMETHING, JUST FOR YOU</div>
+        <div class="divider">✧･ﾟ: *✧･ﾟ:* ♡ *:･ﾟ✧*:･ﾟ✧</div>
+    </section>
+
+    <section class="photos">
+
+        <div class="photo-frame">
+            <img src="Amayra1.jpeg" alt="A beautiful memory">
+            <div class="photo-caption">A little piece of sunshine ♡</div>
+        </div>
+
+        <div class="photo-frame">
+            <img src="Amayra2.jpeg" alt="Another beautiful memory">
+            <div class="photo-caption">One of my favourite smiles ♡</div>
+        </div>
+
+    </section>
+
+    <div class="divider">♡ &nbsp; ♡ &nbsp; ♡</div>
+
+    <section class="message-box">
+        <div class="message">
+
+            <p>
+            As we step into another year, there's something
+            I really want you to know.
+            </p>
+
+            <p>
+            Out of all the people I could wish to have around,
+            you're the one I'd love to carry into this new year,
+            and hopefully, all the years that follow.
+            </p>
+
+            <p>
+            You're the person with whom I'd love to make
+            countless memories, share the simplest moments,
+            laugh over silly things, have endless conversations,
+            and collect little moments that someday become
+            our favourite memories.
+            </p>
+
+            <p>
+            I don't know what the coming years have planned
+            for us, but I do know that having you as a part
+            of them is something I'd genuinely love.
+            </p>
+
+            <p>
+            I hope this year brings you closer to your dreams,
+            gives you more reasons to smile, and treats you
+            with all the kindness you deserve.
+            </p>
+
+            <p>
+            And if there's one thing I wish for us, it's that
+            we get to create many more beautiful memories
+            together, one year at a time.
+            </p>
+
+            <p class="closing">
+            <strong>Happy New Year, Amayra. ♡</strong>
+            </p>
+
+            <p class="final-line">
+            Here's to another year of you, me, and all the
+            little moments waiting to become memories. 🌷
+            </p>
+
+        </div>
+    </section>
+
+    <div class="divider">🌷</div>
+
+    <p style="color:#e8c3d4; font-size:17px;">
+        And now, a little flower for you...
+    </p>
+
+    <button onclick="window.location.href='index.html'">
+        A little surprise for you ♡
+    </button>
+
+    <div class="footer">
+        Made with a little extra love ♡
+    </div>
+
+</main>
+
+<script>
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+    star.style.animationDuration = (2 + Math.random() * 3) + "s";
+    stars.appendChild(star);
+}
+
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = Math.random() > 0.5 ? "🌸" : "🌷";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (12 + Math.random() * 14) + "px";
+    petal.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 12000);
+}
+
+setInterval(createPetal, 1400);
+</script>
+
+</body>
+</html>
+
